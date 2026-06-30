@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRrewear | Moda Sostenible</title>
+    <style>
+        /* Estilos Globales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5; /* Gris claro estilo Facebook */
+            color: #050505;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2b7a78;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #17252a;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #65676b;
+            font-weight: 600;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: #2b7a78;
+        }
+
+        /* Vistas (Control de navegación en Menú) */
+        .page-view {
+            display: none; /* Oculto por defecto */
+        }
+
+        .page-view.active {
+            display: block; /* Solo se muestra la vista activa */
+        }
+
+        /* --- VISTA INICIO --- */
+        .hero-section {
+            background-color: #ffffff;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .hero-section h1 {
+            font-size: 36px;
+            color: #17252a;
+            margin-bottom: 15px;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            color: #65676b;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+
+        .btn-cta {
+            background-color: #1877f2;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .btn-cta:hover {
+            background-color: #166fe5;
+        }
+
+        .about-section {
+            max-width: 1200px;
+            margin: 20px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .about-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .about-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2b7a78;
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            font-size: 15px;
+            color: #050505;
+        }
+
+        /* --- VISTA CATÁLOGO (PRENDAS SEPARADAS) --- */
+        .catalog-selector-section {
+            max-width: 1200px;
+            margin: 30px auto 10px auto;
+            padding: 0 20px;
+        }
+
+        .catalog-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #050505;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card-thumb {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .product-card-thumb:hover {
+            transform: translateY(-2px);
+        }
+
+        .product-card-thumb.active {
+            border-color: #1877f2;
+        }
+
+        .thumb-img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            background-color: #fafafa;
+        }
+
+        .thumb-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #050505;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .thumb-price {
+            font-size: 13px;
+            color: #65676b;
+            font-weight: 700;
+        }
+
+        /* Panel Principal Marketplace */
+        .marketplace-container {
+            max-width: 1200px;
+            margin: 10px auto 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+        }
+
+        .product-gallery {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            min-height: 500px;
+        }
+
+        .product-image {
+            max-width: 100%;
+            height: auto;
+            max-height: 550px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .product-panel {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+        }
+
+        .product-title {
+            font-size: 24px;
+            color: #050505;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 22px;
+            color: #1877f2;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #ced0d4;
+            margin: 15px 0;
+        }
+
+        .section-subtitle {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #050505;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .specs-list li {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #050505;
+            display: flex;
+        }
+
+        .specs-list strong {
+            width: 120px;
+            color: #65676b;
+            font-weight: 500;
+        }
+
+        .description {
+            color: #050505;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-buy {
+            background-color: #1877f2;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-buy:hover {
+            background-color: #166fe5;
+        }
+
+        /* --- BURBUJA DE MESSENGER (CHATBOT) --- */
+        .chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        /* Botón Circular Flotante */
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff); /* Degradado Messenger */
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.08);
+        }
+
+        .chat-button svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        /* Ventana Emergente del Chat */
+        .chat-container {
+            width: 370px;
+            height: 480px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .chat-container.open {
+            display: flex;
+        }
+
+        /* Cabecera del chat */
+        .chat-header {
+            background-color: #ffffff;
+            padding: 12px 15px;
+            border-bottom: 1px solid #ced0d4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bot-avatar {
+            width: 36px;
+            height: 36px;
+            background-color: #2b7a78;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .bot-status-info h2 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #050505;
+        }
+
+        .bot-status-info p {
+            font-size: 11px;
+            color: #65676b;
+        }
+
+        .close-chat-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #65676b;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Área de Mensajes */
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Burbujas de mensajes */
+        .message {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .message.bot {
+            background-color: #e4e6eb;
+            color: #050505;
+            align-self: flex-start;
+            border-top-left-radius: 4px;
+        }
+
+        .message.user {
+            background-color: #0084ff; /* Azul Messenger */
+            color: white;
+            align-self: flex-end;
+            border-top-right-radius: 4px;
+        }
+
+        /* Input y envío de texto */
+        .chat-input-area {
+            padding: 12px 15px;
+            border-top: 1px solid #ced0d4;
+            background-color: #ffffff;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .chat-input {
+            flex-grow: 1;
+            background-color: #f0f2f5;
+            border: 1px solid transparent;
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            outline: none;
+            color: #050505;
+        }
+
+        .chat-input:focus {
+            background-color: #ffffff;
+            border-color: #0084ff;
+        }
+
+        .btn-send {
+            background-color: #0084ff;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-send:hover {
+            background-color: #006dd6;
+        }
+
+        /* Responsivo */
+        @media (max-width: 850px) {
+            .marketplace-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin: 10px auto;
+            }
+            .product-gallery {
+                min-height: auto;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+
+        @media (max-width: 450px) {
+            .chat-container {
+                width: calc(100vw - 40px);
+                height: 400px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="navegarA('inicio')">QR<span>rewear</span></div>
+        <nav>
+            <a id="nav-inicio" class="active" onclick="navegarA('inicio')">Inicio</a>
+            <a id="nav-catalogo" onclick="navegarA('catalogo')">Catálogo</a>
+        </nav>
+    </header>
+
+    <main>
+        
+        <div id="vista-inicio" class="page-view active">
+            <section class="hero-section">
+                <h1>Moda Sostenible con Identidad Digital</h1>
+                <p>Descubre ropa de excelente calidad, conoce su historial de uso real y dale una segunda vida a las prendas.</p>
+                <button class="btn-cta" onclick="navegarA('catalogo')">Ver Catálogo de Prendas</button>
+            </section>
+
+            <section class="about-section">
+                <div class="about-card">
+                    <h2>Sobre Nosotros</h2>
+                    <p>Somos QR ReWear, un emprendimiento comprometido con la reducción del impacto ambiental generado por el fast fashion. Creemos que una prenda puede tener varias oportunidades de uso antes de convertirse en un residuo. Por ello, ofrecemos una plataforma donde las personas pueden encontrar ropa de calidad, conocer su estado real y adquirirla a precios accesibles. Nuestra misión es impulsar la economía circular, promover la reutilización de prendas y demostrar que la tecnología puede ser una aliada para construir un futuro más sostenible. La reutilización y prolongación de la vida útil de la ropa son prácticas clave para reducir residuos textiles y fomentar una moda responsable.</p>
+                </div>
+                <div class="about-card">
+                    <h2>Descripción de QR ReWear</h2>
+                    <p>QR ReWear es una plataforma innovadora que promueve la moda sostenible mediante el uso de códigos QR inteligentes. Cada prenda cuenta con un código QR que permite acceder a información detallada como talla, color, estado de conservación, número de usos y características del producto.</p>
+                </div>
+            </section>
+        </div>
+
+
+        <div id="vista-catalogo" class="page-view">
+            
+            <section class="catalog-selector-section">
+                <h2 class="catalog-title">Explora nuestras prendas disponibles</h2>
+                <div class="products-grid">
+                    
+                    <div class="product-card-thumb active" data-id="1" onclick="cambiarPrenda(1)">
+                        <img src="img1.jpeg" alt="Blusa Negra" class="thumb-img">
+                        <div class="thumb-title">Blusa Negra Manga Larga</div>
+                        <div id="thumb-price-1" class="thumb-price">S/. 15.00</div>
+                    </div>
+
+                    <div class="product-card-thumb" data-id="2" onclick="cambiarPrenda(2)">
+                        <img src="img2.jpeg" alt="Camiseta Azul" class="thumb-img">
+                        <div class="thumb-title">Camiseta Azul Cuello Alto</div>
+                        <div id="thumb-price-2" class="thumb-price">S/. 15.00</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="marketplace-container">
+                <section class="product-gallery">
+                    <img id="main-product-image" src="img1.jpeg" alt="Prenda Seleccionada" class="product-image">
+                </section>
+
+                <section class="product-panel">
+                    <h1 id="product-title" class="product-title">Blusa Negra de Manga Larga - Cuello Cuadrado</h1>
+                    <div id="product-price" class="price">S/. 15.00</div>
+                    
+                    <div class="divider"></div>
+
+                    <h2 class="section-subtitle">Detalles</h2>
+                    <ul class="specs-list">
+                        <li><strong>Uso:</strong> <span id="spec-uso">Menos de 10</span></li>
+                        <li><strong>Talla:</strong> <span id="spec-talla">S</span></li>
+                        <li><strong>Color:</strong> <span id="spec-color">Negro</span></li>
+                        <li><strong>Estado:</strong> <span id="spec-estado">Excelente estado</span></li>
+                    </ul>
+
+                    <div class="divider"></div>
+
+                    <h2 class="section-subtitle">Descripción del vendedor</h2>
+                    <p id="product-description" class="description">
+                        Prenda exclusiva diseñada bajo altos estándares de comodidad y durabilidad. Ajuste cómodo, textil suave y estilizado ideal para cualquier ocasión casual.
+                    </p>
+
+                    <button class="btn-buy" onclick="enviarMensaje()">Enviar mensaje al vendedor</button>
+                </section>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- WIDGET DEL CHATBOT ESTILO MESSENGER (SIN CAMBIOS) -->
+    <div class="chat-widget">
+        <div class="chat-container" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="bot-avatar">R</div>
+                    <div class="bot-status-info">
+                        <h2>Asistente QRrewear AI</h2>
+                        <p>En línea • Soporte Inteligente & Matemático</p>
+                    </div>
+                </div>
+                <button class="close-chat-btn" onclick="toggleChat()">✕</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    ¡Hola! Bienvenido a QRrewear. 🌿 ¿En qué te puedo ayudar hoy? Puedes consultarme sobre prendas, códigos QR, envíos, ¡o incluso pedirme que resuelva operaciones matemáticas! 🔢
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="userInput" class="chat-input" placeholder="Escribe un mensaje o una operación..." onkeypress="evaluarEnter(event)">
+                <button class="btn-send" onclick="enviarMensajeChatbot()">Enviar</button>
+            </div>
+        </div>
+
+        <div class="chat-button" onclick="toggleChat()">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.914 1.448 5.518 3.717 7.205V22l3.359-1.844c.89.246 1.834.383 2.811.383 5.523 0 10-4.146 10-9.258C22 6.145 17.523 2 12 2zm1.03 12.96-2.122-2.262-4.137 2.262 4.548-4.828 2.166 2.262 4.093-2.262-4.548 4.828z"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de navegación interna (Menú)
+        function navegarA(seccion) {
+            document.getElementById('vista-inicio').classList.remove('active');
+            document.getElementById('vista-catalogo').classList.remove('active');
+            
+            document.getElementById('nav-inicio').classList.remove('active');
+            document.getElementById('nav-catalogo').classList.remove('active');
+
+            if (seccion === 'inicio') {
+                document.getElementById('vista-inicio').classList.add('active');
+                document.getElementById('nav-inicio').classList.add('active');
+                window.scrollTo(0,0);
+            } else if (seccion === 'catalogo') {
+                document.getElementById('vista-catalogo').classList.add('active');
+                document.getElementById('nav-catalogo').classList.add('active');
+                window.scrollTo(0,0);
+            }
+        }
+
+        // Base de datos de prendas (Actualizadas con los precios rebajados e imágenes limpias)
+        const prendas = {
+            1: {
+                titulo: "Blusa Negra de Manga Larga - Cuello Cuadrado",
+                precioBase: "S/. 15.00",
+                imagen: "img1.jpeg",
+                uso: 3, 
+                talla: "S", color: "Negro", estado: "Excelente estado",
+                descripcion: "Prenda exclusiva diseñada bajo altos estándares de comodidad y durabilidad. Ajuste cómodo, textil suave y estilizado ideal para cualquier ocasión casual."
+            },
+            2: {
+                titulo: "Camiseta Azul de Manga Larga - Cuello Alto",
+                precioBase: "S/. 15.00",
+                imagen: "img2.jpeg",
+                uso: 4, 
+                talla: "M", color: "Azul Marino", estado: "Como nueva",
+                descripcion: "Camiseta elegante de cuello alto ajustada al cuerpo, confeccionada con tejido elástico y suave para máxima comodidad."
+            }
+        };
+
+        function obtenerPrecioPorUso(prenda) {
+            if (prenda.uso >= 5 && prenda.uso <= 7) {
+                return "S/. 7.99";
+            }
+            return prenda.precioBase;
+        }
+
+        function inicializarPreciosCatalogo() {
+            for (let id in prendas) {
+                const precioElemento = document.getElementById(`thumb-price-${id}`);
+                if (precioElemento) {
+                    precioElemento.innerText = obtenerPrecioPorUso(prendas[id]);
+                }
+            }
+        }
+
+        // Cambiar la prenda activa en pantalla (Con la regla de "Menos de 10" si el uso > 2)
+        function cambiarPrenda(id) {
+            const prenda = prendas[id];
+            if (!prenda) return;
+
+            const precioFinal = obtenerPrecioPorUso(prenda);
+
+            document.getElementById('main-product-image').src = prenda.imagen;
+            document.getElementById('product-title').innerText = prenda.titulo;
+            document.getElementById('product-price').innerText = precioFinal;
+            
+            // Lógica unificada: Si tiene más de 2 usos, muestra "Menos de 10"
+            const textoUso = prenda.uso > 2 ? "Menos de 10" : prenda.uso;
+            document.getElementById('spec-uso').innerText = textoUso;
+            
+            document.getElementById('spec-talla').innerText = prenda.talla;
+            document.getElementById('spec-color').innerText = prenda.color;
+            document.getElementById('spec-estado').innerText = prenda.estado;
+            document.getElementById('product-description').innerText = prenda.descripcion;
+
+            const tarjetas = document.querySelectorAll('.product-card-thumb');
+            tarjetas.forEach((tarjeta) => {
+                if (parseInt(tarjeta.getAttribute('data-id')) === id) {
+                    tarjeta.classList.add('active');
+                } else {
+                    tarjeta.classList.remove('active');
+                }
+            });
+        }
+
+        function enviarMensaje() {
+            const tituloPrenda = document.getElementById('product-title').innerText;
+            alert('Abriendo chat para consultar por: ' + tituloPrenda);
+        }
+
+        // --- LÓGICA INTERACTIVA DEL CHATBOT ---
+        const chatWindow = document.getElementById('chatWindow');
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+
+        function toggleChat() {
+            chatWindow.classList.toggle('open');
+        }
+
+        function enviarMensajeChatbot() {
+            const texto = userInput.value.trim();
+            if (texto === '') return;
+
+            agregarBurbuja(texto, 'user');
+            userInput.value = '';
+
+            setTimeout(() => {
+                const respuestaBot = procesarPreguntaAI(texto);
+                agregarBurbuja(respuestaBot, 'bot');
+            }, 500);
+        }
+
+        function evaluarEnter(event) {
+            if (event.key === 'Enter') {
+                enviarMensajeChatbot();
+            }
+        }
+
+        function agregarBurbuja(texto, remitente) {
+            const div = document.createElement('div');
+            div.classList.add('message', remitente);
+            div.innerText = texto;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function procesarPreguntaAI(mensaje) {
+            const msgNormalizado = mensaje.trim().toLowerCase();
+
+            // --- DETECTOR MÁGICO DE MATEMÁTICAS ---
+            let expresionLimpia = msgNormalizado
+                .replace(/cuanto es/g, '')
+                .replace(/calcula/g, '')
+                .replace(/resuelve/g, '')
+                .replace(/x/g, '*') 
+                .replace(/÷/g, '/') 
+                .replace(/,/g, '.')  
+                .replace(/[^0-9+\-*/().\s]/g, '') 
+                .trim();
+
+            if (expresionLimpia !== "" && /[0-9]/.test(expresionLimpia)) {
+                try {
+                    const resultado = new Function(`return (${expresionLimpia})`)();
+                    if (!isNaN(resultado) && isFinite(resultado)) {
+                        return `🔢 Analicé la operación y el resultado de (${expresionLimpia.replace(/\*/g, 'x')}) es: ${resultado}`;
+                    }
+                } catch (e) {}
+            }
+
+            // --- EASTER EGGS ---
+            if (msgNormalizado === 'juancho y luhana') {
+                return "MIS PAPIS";
+            }
+            if (msgNormalizado === 'j+l') {
+                return "ellos se aman 67 millones de veces";
+            }
+
+            // --- RESPUESTAS DE SOPORTE QRREWEAR ---
+            if (msgNormalizado.includes('hola') || msgNormalizado.includes('buenas')) {
+                return "¡Hola de nuevo! Dime, ¿en qué te puedo asesorar respecto al catálogo o qué operación deseas calcular?";
+            }
+            if (msgNormalizado.includes('qr') || msgNormalizado.includes('codigo')) {
+                return "Cada prenda tiene un código QR único. Al escanearlo, podrás ver cuántas lavadas tiene, su talla exacta y el historial de uso real.";
+            }
+            if (msgNormalizado.includes('blusa') || msgNormalizado.includes('negra') || msgNormalizado.includes('camiseta') || msgNormalizado.includes('azul')) {
+                return "Actualmente disponemos de la Blusa Negra Manga Larga (Talla S) y la Camiseta Azul Cuello Alto (Talla M).";
+            }
+            if (msgNormalizado.includes('precio') || msgNormalizado.includes('cuanto cuesta') || msgNormalizado.includes('costo')) {
+                return "Nuestras prendas tienen una gran oferta a S/. 15.00, pero si registran más de 5 usos, ¡el sistema baja el precio a S/. 7.99 de forma automática!";
+            }
+
+            return "Interesante consulta. Como IA integrada de QRrewear, puedo resolver operaciones matemáticas directas (ej: 4*5+10) o darte datos del catálogo. Si deseas comunicarte con un humano, presiona el botón 'Enviar mensaje al vendedor' en la prenda.";
+        }
+
+        window.onload = inicializarPreciosCatalogo;
+    </script>
+</body>
+</html>
